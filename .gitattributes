@@ -6,6 +6,8 @@ gradlew text eol=lf
 *.cmd text eol=crlf
 # Binaries and embedded payloads must never be touched.
 *.png binary
+*.jpg binary
+*.jpeg binary
 *.ico binary
 *.icns binary
 *.elf binary

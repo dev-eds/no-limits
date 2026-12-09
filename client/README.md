@@ -10,9 +10,8 @@ A Tauri v2 desktop client that wraps the existing **PS5 Payload Hub** page from
    override list, resolving the PlayStation/PSN domains to **this computer's LAN
    address** (auto-detected, `192.168.1.100` here) where the hub is listening.
 
-> Screenshots are not included in this repository so that local network
-> addresses are not published. Run the client to see the hub, Wobkot, DNS and
-> settings panels.
+> Screenshots are in [`docs/screenshots/`](../docs/screenshots). They use a
+> placeholder LAN address and contain no local machine details.
 
 ## What is inside
 

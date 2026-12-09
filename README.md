@@ -13,6 +13,19 @@ jailbroken PS5 (Payload Manager, Elf-Arsenal+, Breeze, PrefBar and more).
 > copyrights, bypass licensing you do not own, or access systems without
 > authorization. See [Terms of use](#terms-of-use).
 
+![PS5 Payload Hub — Cards view](docs/screenshots/hub-overview.jpg)
+
+## Screenshots
+
+| | |
+|:---:|:---:|
+| ![Console view](docs/screenshots/console-view.jpg) | ![Settings — client tools](docs/screenshots/settings-client-tools.jpg) |
+| **Console-style view** | **Settings → Client tools** |
+| ![Local DNS](docs/screenshots/local-dns.jpg) | ![Wobkot](docs/screenshots/wobkot.jpg) |
+| **Local DNS** | **Wobkot** |
+
+![Connect your console](docs/screenshots/connect-console.jpg)
+
 ## How to use
 
 ### 1. Download

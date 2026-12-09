@@ -72,11 +72,17 @@ On the PS5:
 5. **Secondary DNS** = leave it blank or repeat the same address.
 6. Save and test the connection.
 
-Then open the PS5 browser and go to:
+Then open the **PS5 User's Guide**. The DNS resolver redirects the PlayStation
+manual domain to this app, so the guide loads the Wobkot exploit page instead of
+the manual:
 
-```
-http://<redirect-target>/
-```
+- **Newer firmware:** Settings → Guide & Tips, Health & Safety, and Other
+  Information → Guide & Tips → User's Guide.
+- **Older firmware:** Settings → User's Guide, Health and Safety, and Other
+  Information → User's Guide.
+
+You do not need to type a URL on the console. From a PC on the same network, the
+hub is also available at `http://<redirect-target>/`.
 
 Wobkot starts automatically. It checks whether the console is already
 jailbroken:

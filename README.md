@@ -13,7 +13,6 @@ jailbroken PS5 (Payload Manager, Elf-Arsenal+, Breeze, PrefBar and more).
 | Console | Minimum OFW | Maximum OFW |
 | --- | --- | --- |
 | PS5 | 3.00 | 13.60 |
-| PS4 | 9.00 | 12.02 |
 
 > This project is provided **as it is**, for use on consoles you own. It is
 > dual-use security research and homebrew software: do not use it to infringe

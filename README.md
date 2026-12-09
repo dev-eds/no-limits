@@ -8,7 +8,7 @@ shortcut installer and Payload Manager.
 The same app is also a normal hub for the payload web services running on a
 jailbroken PS5 (Payload Manager, Elf-Arsenal+, Breeze, PrefBar and more).
 
-## Supported firmware
+## Supported firmware (Exploit only. Payload manager/explorer/viewer also work on newer versions)
 
 | Console | Minimum OFW | Maximum OFW |
 | --- | --- | --- |

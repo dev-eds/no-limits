@@ -1,0 +1,21 @@
+{
+  "name": "ps5-payload-hub-client",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PS5 Payload Hub desktop client with a built-in localhost web server and nanoDNS-compatible resolver",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:linux": "tauri build --target x86_64-unknown-linux-gnu",
+    "build:mac": "tauri build --target universal-apple-darwin",
+    "build:android": "tauri android build --apk",
+    "build:android:debug": "tauri android build --debug --apk",
+    "android:dev": "tauri android dev",
+    "android:init": "tauri android init",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

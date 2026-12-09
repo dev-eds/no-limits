@@ -1,0 +1,341 @@
+/* PS5-homescreen-inspired theme: black space, a soft purple/blue aurora and
+   large left-aligned type. Solid colours plus one fixed gradient layer; no
+   blur or shadows, so the page stays cheap on the console. */
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #05060a;
+  color: #f3f5fa;
+  font-family: -apple-system, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 720px at 78% 16%, rgba(124, 102, 255, .28), transparent 62%),
+    radial-gradient(900px 640px at 66% 82%, rgba(64, 122, 255, .22), transparent 64%),
+    radial-gradient(760px 460px at 94% 94%, rgba(64, 210, 190, .12), transparent 62%),
+    linear-gradient(180deg, #06070d 0%, #04050a 55%, #070a12 100%);
+}
+
+#hud {
+  display: none;
+}
+
+#topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 72px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 20px;
+  padding: 0 5vw;
+}
+
+#brand {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #ffffff;
+}
+
+#tab {
+  font-size: 16px;
+  color: #8a93a5;
+}
+
+#pageVersion {
+  margin-left: auto;
+  font-size: 14px;
+  letter-spacing: .06em;
+  color: #7b8494;
+}
+
+#loader {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: end;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  padding: 0 5.5vw 16vh;
+  text-align: left;
+  overflow: hidden;
+}
+
+#loaderInner {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  max-width: 46vw;
+}
+
+#splashTitle {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  color: #f3f5fa;
+}
+
+#statusRow {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 12px;
+}
+
+#spinner {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(255, 255, 255, .18);
+  border-top-color: #8b7bff;
+  border-radius: 50%;
+  -webkit-animation: spin .9s linear infinite;
+  animation: spin .9s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  to { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#okmark,
+#errmark {
+  display: none;
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#okmark { color: #7ee7c7; }
+#errmark { color: #ff9d9d; }
+
+#loader[data-state="done"] #spinner,
+#loader[data-state="error"] #spinner {
+  display: none;
+}
+
+#loader[data-state="done"] #okmark {
+  display: block;
+}
+
+#loader[data-state="error"] #errmark {
+  display: block;
+}
+
+#splashStatus {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #b9c2d0;
+}
+
+#splashHint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #7b8494;
+}
+
+#loader[data-state="done"] #splashStatus { color: #7ee7c7; }
+#loader[data-state="error"] #splashStatus { color: #ff9d9d; }
+
+#progressContainer {
+  width: 100%;
+  max-width: 340px;
+  height: 8px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, .10);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0;
+  background: #7b6cff;
+  background: -webkit-linear-gradient(90deg, #6d5efc 0%, #4f8cff 100%);
+  background: linear-gradient(90deg, #6d5efc 0%, #4f8cff 100%);
+  -webkit-transition: width .3s ease-out;
+  transition: width .3s ease-out;
+}
+
+#loader[data-state="done"] #progressContainer,
+#loader[data-state="error"] #progressContainer {
+  display: none;
+}
+
+#logBox {
+  position: fixed;
+  right: 5.5vw;
+  bottom: 5vh;
+  left: auto;
+  z-index: 3;
+  width: auto;
+  max-width: 88vw;
+  background: rgba(14, 16, 23, .94);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#logBox[open] {
+  width: 600px;
+  max-width: 40vw;
+  border-radius: 16px;
+}
+
+#logBox summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 28px;
+  background: rgba(30, 34, 44, .92);
+  color: #e7ebf3;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#logBox[open] summary {
+  padding: 10px 16px;
+  background: transparent;
+  color: #8a93a5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+#logBox summary::-webkit-details-marker {
+  display: none;
+}
+
+#logBox[open] summary::after {
+  content: "hide";
+  float: right;
+  color: #6e7789;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+#logMeta {
+  padding: 6px 16px 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5f6879;
+}
+
+#console {
+  margin: 0;
+  max-height: 32vh;
+  overflow: auto;
+  padding: 10px 16px 14px;
+  background: transparent;
+  color: #aebdd0;
+  font-family: "Lucida Console", "Courier New", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  #topbar {
+    height: 60px;
+    gap: 14px;
+  }
+  #brand {
+    font-size: 16px;
+  }
+  #tab {
+    font-size: 13px;
+  }
+  #loader {
+    padding: 0 24px 46vh;
+  }
+  #loaderInner {
+    max-width: 100%;
+  }
+  #splashTitle {
+    font-size: 26px;
+  }
+  #splashStatus {
+    font-size: 16px;
+  }
+  #splashHint {
+    font-size: 13px;
+  }
+  #logBox {
+    right: 24px;
+    bottom: 2vh;
+  }
+  #logBox[open] {
+    max-width: calc(100vw - 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #spinner {
+    -webkit-animation-duration: .01ms;
+    animation-duration: .01ms;
+  }
+}

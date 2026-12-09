@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PS5 Payload Hub",
+  "version": "0.1.0",
+  "identifier": "com.neo.ps5payloadhub",
+  "build": {
+    "frontendDist": "../site"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "publisher": "PS5 Payload Hub",
+    "copyright": "PS5 Payload Hub",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "PS5 Payload Hub with local DNS redirects",
+    "longDescription": "Desktop client for the PS5 Payload Hub. Serves the hub over localhost for the app and normal browsers, and runs a nanoDNS-compatible resolver that points PlayStation/PSN domains at localhost."
+  }
+}

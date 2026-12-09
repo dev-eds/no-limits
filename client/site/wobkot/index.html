@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Really No Limits — Jailbreak</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        background: #05060a;
+        color: #e8edf6;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        overflow: hidden;
+      }
+
+      .bg {
+        position: fixed; inset: 0; pointer-events: none;
+        background:
+          radial-gradient(900px 520px at 50% -18%, rgba(42, 157, 244, .18), transparent 62%),
+          radial-gradient(700px 460px at 85% 110%, rgba(168, 85, 247, .1), transparent 60%),
+          linear-gradient(180deg, #06070c 0%, #04050a 60%, #06070c 100%);
+      }
+      .bg::after {
+        content: ""; position: absolute; inset: 0; opacity: .5;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 18%, transparent 72%);
+        mask-image: radial-gradient(ellipse at 50% 0%, #000 18%, transparent 72%);
+      }
+
+      .splash {
+        position: fixed; inset: 0; z-index: 1;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        padding: 24px 24px 96px; text-align: center;
+        overflow: auto;
+      }
+      .splash-inner {
+        display: flex; flex-direction: column; align-items: center;
+        gap: 18px; max-width: 560px;
+      }
+      .eyebrow {
+        font-size: 10px; font-weight: 700; letter-spacing: .22em;
+        text-transform: uppercase; color: #7f93aa;
+      }
+      .spinner {
+        width: 34px; height: 34px; border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, .16);
+        border-top-color: #8fd0ff;
+        border-right-color: rgba(127, 196, 255, .5);
+        box-shadow: 0 0 22px rgba(42, 157, 244, .25);
+        animation: spin .8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .okmark, .errmark {
+        display: none; width: 44px; height: 44px; border-radius: 50%;
+        font-size: 22px; font-weight: 800; line-height: 42px;
+        text-align: center;
+      }
+      .okmark {
+        color: #9df0c9; background: rgba(52, 211, 153, .14);
+        border: 1px solid rgba(52, 211, 153, .5);
+        box-shadow: 0 0 26px rgba(52, 211, 153, .2);
+      }
+      .errmark {
+        color: #ffb0b0; background: rgba(248, 113, 113, .12);
+        border: 1px solid rgba(248, 113, 113, .5);
+      }
+      .splash[data-state="ok"] .spinner,
+      .splash[data-state="error"] .spinner { display: none; }
+      .splash[data-state="ok"] .okmark { display: block; }
+      .splash[data-state="error"] .errmark { display: block; }
+      .status {
+        margin: 0; max-width: 48ch;
+        font-size: 13.5px; line-height: 1.5; letter-spacing: .035em;
+        color: #aebed1;
+      }
+      .hint {
+        margin: 2px 0 0; max-width: 44ch;
+        font-size: 11.5px; line-height: 1.55; color: #67758a;
+      }
+      .splash[data-state="ok"] .status { color: #9df0c9; }
+      .splash[data-state="ok"] .spinner { border-top-color: #34d399; }
+      .splash[data-state="error"] .status { color: #ffb0b0; }
+      .splash[data-state="error"] .spinner {
+        border-top-color: #f87171; animation-play-state: paused;
+      }
+
+      .logbox {
+        position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+        z-index: 3; width: min(820px, calc(100vw - 28px));
+        border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px;
+        background: rgba(9, 12, 18, .94);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        overflow: hidden;
+      }
+      .logbox[open] { box-shadow: 0 28px 70px -34px #000; }
+      .logbox summary {
+        list-style: none; cursor: pointer; user-select: none;
+        padding: 11px 15px;
+        font-size: 10px; font-weight: 700; letter-spacing: .14em;
+        text-transform: uppercase; color: #8a9bb0;
+      }
+      .logbox summary::-webkit-details-marker { display: none; }
+      .logbox summary::after {
+        content: "show"; float: right; color: #6e8095;
+        letter-spacing: .08em;
+      }
+      .logbox[open] summary::after { content: "hide"; }
+      .logbox pre {
+        margin: 0; max-height: 42vh; overflow: auto;
+        padding: 12px 15px 15px; border-top: 1px solid rgba(255, 255, 255, .07);
+        background: #080b11; color: #aebdd0;
+        font-family: "Lucida Console", "Courier New", Menlo, monospace;
+        font-size: 11.5px; line-height: 1.45;
+        white-space: pre-wrap; word-break: break-word;
+      }
+
+      @media (max-width: 520px) {
+        .splash { padding-bottom: 88px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner { animation-duration: .01ms; }
+      }
+    </style>
+    <script src="src/main.js" defer></script>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <div class="splash" id="splash" data-state="loading">
+      <div class="splash-inner">
+        <div class="eyebrow">Really No Limits · Jailbreak</div>
+        <span class="spinner" aria-hidden="true"></span>
+        <div class="okmark" aria-hidden="true">✓</div>
+        <div class="errmark" aria-hidden="true">!</div>
+        <p class="status" id="splash-status" role="status" aria-live="polite">enabling real unlimited play</p>
+        <p class="hint" id="splash-hint">Keep this page open while the exploit runs.</p>
+      </div>
+
+      <details class="logbox" id="logBox">
+        <summary>View log</summary>
+        <pre id="console"></pre>
+      </details>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+[package]
+name = "ps5-payload-hub"
+version = "0.1.0"
+description = "PS5 Payload Hub desktop client with local web server and DNS redirects"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.77"
+
+[lib]
+name = "payload_hub_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+axum = "0.8"
+axum-server = { version = "0.9", features = ["tls-rustls-ring"] }
+rcgen = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "macros"] }
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

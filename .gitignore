@@ -1,0 +1,137 @@
+# ===========================================================================
+# PS5 Payload Hub / No Limits
+# Local builds, generated files, machine-specific data and secrets.
+# ===========================================================================
+
+# ---- Operating system ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---- Editor / IDE ----
+.idea/
+.vscode/
+*.code-workspace
+*.iml
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+*~
+
+# ---- Logs, crash dumps and temporary files ----
+*.log
+logs/
+crashdumps/
+*.dmp
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# ---- Environment, secrets and local configuration ----
+# Never commit real tokens, API keys, keystores or local machine settings.
+.env
+.env.*
+!.env.example
+*.secret
+secrets.*
+credentials.*
+*.pfx
+*.p12
+*.jks
+client/src-tauri/gen/android/app/keystore.properties
+client/src-tauri/gen/android/local.properties
+config.json
+client/src-tauri/config.json
+
+# ---- Node / npm ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.yarn/
+.pnp.*
+**/node_modules/
+
+# ---- Rust / Cargo / Tauri ----
+target/
+**/target/
+*.rlib
+*.rmeta
+*.pdb
+*.dSYM/
+client/src-tauri/gen/schemas/
+
+# ---- Tauri Android build output ----
+# The Android project is source, but its Gradle build and generated files are
+# not. tauri.settings.gradle contains an absolute path to the local Cargo cache
+# and jniLibs symlink to the local target directory, so both stay out of git.
+client/src-tauri/gen/android/build/
+client/src-tauri/gen/android/buildSrc/build/
+client/src-tauri/gen/android/buildSrc/.gradle/
+client/src-tauri/gen/android/.gradle/
+client/src-tauri/gen/android/app/build/
+client/src-tauri/gen/android/app/src/main/jniLibs/
+client/src-tauri/gen/android/tauri.settings.gradle
+client/src-tauri/gen/android/app/*.iml
+captures/
+
+# ---- Desktop / mobile bundles and installers ----
+*.msi
+*.msix
+*.nsis
+*.app
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+*.apk
+*.aab
+
+# ---- Python (autoloader tooling) ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- Autoloader build output and generated sources ----
+client/autoloader/build/
+client/autoloader/dist/
+client/autoloader/local/
+client/autoloader/frontend/dist/
+client/autoloader/include/file_registry.c
+client/autoloader/include/file_registry.h
+client/autoloader/include/.file_registry.stamp
+client/autoloader/include/wkali_version.h
+client/autoloader/assets/param.json
+client/autoloader/assets/icon0.png
+client/autoloader/assets/icon.ico
+client/autoloader/webkit-autoloader-host*
+client/autoloader/**/*.o
+client/autoloader/**/*.elf
+client/autoloader/**/*.bin
+
+# ---- Runtime payloads (downloaded / user supplied) ----
+client/site/wobkot/src/ps4/payload.bin
+client/site/wobkot/src/ps5/elfldr.elf
+client/site/wobkot/src/ps5/pldmgr.elf
+
+# ---- Screenshots kept local ----
+# The original screenshots show LAN addresses from the machine that recorded
+# them, so they are not published with the source.
+client/docs/

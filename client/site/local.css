@@ -1,0 +1,494 @@
+/* ---------- local client additions: DNS control surface ---------- */
+
+.settings-section-label {
+  margin: 18px 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #76849a;
+}
+.settings-tool {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.settings-tool .row-icon { display: grid; place-items: center; }
+.settings-tool .row-icon svg { width: 21px; height: 21px; }
+.settings-tool-state {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 4px 7px;
+  border-radius: 6px;
+  color: #b9c7d9;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.settings-tool-state.ok {
+  color: #9df0c9;
+  background: rgba(52, 211, 153, .1);
+  border-color: rgba(52, 211, 153, .3);
+}
+.settings-tool-state.off {
+  color: #ffb0b0;
+  background: rgba(248, 113, 113, .09);
+  border-color: rgba(248, 113, 113, .26);
+}
+.settings-tool-arrow {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: #6f7d91;
+  margin-left: 2px;
+}
+.settings-tool:hover .settings-tool-arrow { color: #d7e3f1; }
+
+.local-dns-pill {
+  width: auto;
+  min-width: 0;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #b9c7d9;
+}
+.local-dns-pill .led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5b6474;
+  box-shadow: 0 0 0 3px rgba(91, 100, 116, .16);
+  transition: background .25s, box-shadow .25s;
+}
+.local-dns-pill.is-on { color: #bff5de; border-color: rgba(79, 209, 165, .32); }
+.local-dns-pill.is-on .led { background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .2), 0 0 14px rgba(52, 211, 153, .55); }
+.local-dns-pill.is-off .led { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .16); }
+.local-dns-pill.is-busy .led { background: #f0b45a; animation: dnsPulse 1s ease-in-out infinite; }
+@keyframes dnsPulse { 50% { opacity: .35; } }
+
+/* card badge (deliberately not .status, so the hub's port probe ignores it) */
+.dns-state {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: .03em;
+  color: #b3c0d2;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(7, 9, 14, .68);
+  border: 1px solid rgba(255, 255, 255, .11);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.dns-state i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5b6474;
+  transition: background .3s, box-shadow .3s;
+}
+.dns-state.ok { color: #a7f3d0; }
+.dns-state.ok i { background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .2); }
+.dns-state.off { color: #f3c2c2; }
+.dns-state.off i { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .16); }
+.dns-state.busy i { background: #f0b45a; box-shadow: 0 0 0 3px rgba(240, 180, 90, .18); }
+
+.dns-card .dns-tile {
+  position: relative;
+  overflow: hidden;
+}
+.dns-card .dns-tile::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .2) 0 1px, transparent 1px 11px);
+  opacity: .45;
+  animation: dnsSpin 18s linear infinite;
+}
+@keyframes dnsSpin { to { transform: rotate(360deg); } }
+
+/* ---------- DNS panel ---------- */
+.dns-panel .setup-card { width: min(1080px, 100%); }
+.dns-panel .dns-kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .dns-panel .dns-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* `body.view-apps h2` shrinks and centers every h2, including modal headings. */
+.setup-head h2 {
+  justify-content: flex-start;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+#dnsEndpoint {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+#dnsLanWeb {
+  white-space: nowrap;
+  font-size: 12px;
+}
+#dnsHttps {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-size: 12px;
+}
+.dns-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  max-height: calc(100dvh - 210px);
+  overflow: auto;
+  padding-right: 4px;
+}
+.dns-shell::-webkit-scrollbar { width: 7px; }
+.dns-shell::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 999px; }
+
+.dns-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.dns-kpi {
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .028);
+  padding: 11px 13px;
+  min-width: 0;
+}
+.dns-kpi .label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #76849a;
+}
+.dns-kpi .value {
+  display: block;
+  margin-top: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #e7eef8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dns-kpi .value.ok { color: #9df0c9; }
+.dns-kpi .value.off { color: #ffadad; }
+
+.dns-preferences {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255, 255, 255, .085);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .03);
+}
+.dns-preferences .row-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dns-preferences b { font-size: 13px; font-weight: 640; }
+.dns-preferences small { font-size: 11.5px; color: #8593a6; }
+.dns-preferences .switch { margin-left: auto; }
+.dns-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #8593a6;
+}
+.dns-note.is-warn { color: #e5b879; }
+.dns-note.is-error { color: #f2a3a3; }
+
+.dns-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: 14px;
+}
+.dns-columns .panel { min-width: 0; }
+.dns-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 236px;
+  overflow: auto;
+}
+.dns-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, .055);
+  background: rgba(255, 255, 255, .022);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: #c9d6e7;
+}
+.dns-list .tag {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8fd0ff;
+  background: rgba(42, 157, 244, .12);
+  border: 1px solid rgba(42, 157, 244, .25);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.dns-list .tag.warm { color: #ffd9a3; background: rgba(240, 180, 90, .1); border-color: rgba(240, 180, 90, .28); }
+.dns-list .tag.ok { color: #9df0c9; background: rgba(52, 211, 153, .1); border-color: rgba(52, 211, 153, .3); }
+
+/* ---------- wobkot panel ---------- */
+.wobkot-panel .setup-card { width: min(920px, 100%); }
+.wobkot-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  max-height: calc(100dvh - 210px);
+  overflow: auto;
+  padding-right: 4px;
+}
+.wobkot-shell::-webkit-scrollbar { width: 7px; }
+.wobkot-shell::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 999px; }
+.wobkot-panel .dns-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wobkot-panel .dns-columns { grid-template-columns: minmax(0, 1fr); }
+.wobkot-panel #wobkotRoot {
+  font-size: 11.5px;
+  color: #c9d6e7;
+}
+.payload-item {
+  display: block !important;
+  padding: 9px 10px !important;
+}
+#payloadList {
+  max-height: 420px;
+}
+.payload-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.payload-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.payload-head .tag {
+  margin-left: auto;
+}
+.payload-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.payload-controls .payload-version {
+  flex: 1 1 150px;
+  min-width: 130px;
+}
+.payload-controls .btn {
+  margin: 0;
+  padding: 7px 11px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+/* ---------- wobkot panel ---------- */
+.payload-version {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 165px;
+}
+.payload-version > span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #76849a;
+}
+.payload-version select {
+  width: 100%;
+  color-scheme: dark;
+  appearance: none;
+  -webkit-appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, #7d8ba0 50%) calc(100% - 16px) calc(50% - 2px) / 5px 5px no-repeat,
+    linear-gradient(135deg, #7d8ba0 50%, transparent 50%) calc(100% - 11px) calc(50% - 2px) / 5px 5px no-repeat,
+    rgba(7, 10, 15, .7);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 11px;
+  padding: 9px 30px 9px 11px;
+  color: #dce6f3;
+  font: inherit;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  outline: 0;
+  cursor: pointer;
+}
+.payload-version select:focus {
+  border-color: rgba(42, 157, 244, .6);
+  box-shadow: 0 0 0 4px rgba(42, 157, 244, .11);
+}
+.payload-version select option {
+  background: #0d1118;
+  color: #dce6f3;
+}
+@media (max-width: 620px) {
+  .wobkot-panel .dns-kpis { grid-template-columns: minmax(0, 1fr); }
+  .wobkot-shell { max-height: calc(100dvh - 150px); }
+}
+
+.dns-log-wrap {
+  max-height: 270px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 11px;
+}
+.dns-log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.dns-log th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #76849a;
+  background: #0d1118;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.dns-log td {
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, .04);
+  color: #b8c6d8;
+  white-space: nowrap;
+}
+.dns-log tr:last-child td { border-bottom: 0; }
+.dns-log .domain { color: #e1eaf6; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+.dns-log .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dns-action {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 5px;
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #b9c7d9;
+}
+.dns-action.redirect { color: #9df0c9; border-color: rgba(52, 211, 153, .32); background: rgba(52, 211, 153, .1); }
+.dns-action.exception { color: #9fd2ff; border-color: rgba(42, 157, 244, .32); background: rgba(42, 157, 244, .1); }
+.dns-action.forward { color: #b9c7d9; }
+.dns-action.nodata { color: #ffd9a3; border-color: rgba(240, 180, 90, .3); background: rgba(240, 180, 90, .08); }
+.dns-action.servfail { color: #ffb0b0; border-color: rgba(248, 113, 113, .32); background: rgba(248, 113, 113, .1); }
+.dns-log-empty { padding: 16px 12px; text-align: center; font-size: 11.5px; color: #78859a; }
+
+.dns-test-row { display: flex; align-items: center; gap: 9px; margin-top: 10px; flex-wrap: wrap; }
+.dns-test-row .field { flex: 1; min-width: 200px; }
+.dns-test-out {
+  margin: 11px 0 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(4, 6, 10, .55);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #a9b8cb;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dns-test-out b { color: #d9e7f7; font-weight: 600; }
+.dns-test-out .hit { color: #9df0c9; }
+.dns-test-out .pass { color: #9fd2ff; }
+.dns-test-out .miss { color: #d3bd97; }
+
+.dns-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.dns-hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  color: #9fdcff;
+  background: rgba(42, 157, 244, .09);
+  border: 1px solid rgba(42, 157, 244, .2);
+  border-radius: 7px;
+  padding: 4px 7px;
+}
+
+.dns-panel-head-actions { display: flex; gap: 8px; margin-left: auto; }
+
+@media (max-width: 900px) {
+  .dns-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dns-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .local-dns-pill span.label { display: none; }
+  .local-dns-pill { padding: 0 10px; }
+  .dns-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dns-shell { max-height: calc(100dvh - 150px); }
+  .dns-log .client, .dns-log .rule { display: none; }
+}
+
+/* ---------- PS5 home-screen identity ---------- */
+.dns-list .tag,
+.dns-card .tag {
+  color: #c9c2ff;
+  background: rgba(123, 108, 255, .12);
+  border-color: rgba(123, 108, 255, .26);
+}
+.dns-state {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.dns-kpi .value.ok { color: #7ee7c7; }
+.dns-kpi .value.off { color: #ff9d9d; }
+.dns-note.is-error { color: #ff9d9d; }
+.dns-note.is-warn { color: #e8c48a; }
+.dns-hint code {
+  color: #cfc8f7;
+  background: rgba(123, 108, 255, .10);
+  border-color: rgba(123, 108, 255, .22);
+}
+.dns-test-out .pass { color: #c7c0ff; }
